@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
 import '../core/theme.dart';
@@ -70,45 +69,39 @@ class ExperienceSection extends StatelessWidget {
   Widget _buildExperienceCard(Experience exp, Responsive r) {
     return Padding(
       padding: EdgeInsets.only(bottom: r.spacing(20)),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(r.cardRadius),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(r.spacing(24)),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(r.cardRadius),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header
-                r.isMobile ? _buildMobileHeader(exp, r) : _buildDesktopHeader(exp, r),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(r.spacing(24)),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.05),
+          borderRadius: BorderRadius.circular(r.cardRadius),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header
+            r.isMobile ? _buildMobileHeader(exp, r) : _buildDesktopHeader(exp, r),
 
-                if (exp.summary.isNotEmpty) ...[
-                  SizedBox(height: r.spacing(16)),
-                  Text(
-                    exp.summary,
-                    style: TextStyle(
-                      color: AppTheme.subtleText,
-                      fontSize: r.fontSize(13),
-                      height: 1.6,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                ],
+            if (exp.summary.isNotEmpty) ...[
+              SizedBox(height: r.spacing(16)),
+              Text(
+                exp.summary,
+                style: TextStyle(
+                  color: AppTheme.subtleText,
+                  fontSize: r.fontSize(13),
+                  height: 1.6,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
 
-                // Projects
-                if (exp.projects.isNotEmpty) ...[
-                  SizedBox(height: r.spacing(20)),
-                  ...exp.projects.map((project) => _buildProjectItem(project, r)),
-                ],
-              ],
-            ),
-          ),
+            // Projects
+            if (exp.projects.isNotEmpty) ...[
+              SizedBox(height: r.spacing(20)),
+              ...exp.projects.map((project) => _buildProjectItem(project, r)),
+            ],
+          ],
         ),
       ),
     );

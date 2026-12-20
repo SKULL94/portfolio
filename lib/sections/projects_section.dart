@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -78,112 +77,106 @@ class ProjectsSection extends StatelessWidget {
   }
 
   Widget _buildProjectCard(Project project, Responsive r) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(r.cardRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: Container(
-          padding: EdgeInsets.all(r.spacing(20)),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(r.cardRadius),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      padding: EdgeInsets.all(r.spacing(20)),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(r.cardRadius),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Header
+              Container(
+                padding: EdgeInsets.all(r.spacing(12)),
+                decoration: BoxDecoration(
+                  gradient: AppTheme.primaryGradient,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.rocket_launch_rounded,
+                  color: Colors.white,
+                  size: r.fontSize(20),
+                ),
+              ),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    padding: EdgeInsets.all(r.spacing(12)),
-                    decoration: BoxDecoration(
-                      gradient: AppTheme.primaryGradient,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(
-                      Icons.rocket_launch_rounded,
-                      color: Colors.white,
-                      size: r.fontSize(20),
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      if (project.websiteLink != null) ...[
-                        _buildIconButton(FontAwesomeIcons.globe, project.websiteLink!, r),
-                        SizedBox(width: r.spacing(8)),
-                      ],
-                      if (project.githubLink != null)
-                        _buildIconButton(FontAwesomeIcons.github, project.githubLink!, r),
-                      if (project.playStoreLink != null) ...[
-                        SizedBox(width: r.spacing(8)),
-                        _buildIconButton(FontAwesomeIcons.googlePlay, project.playStoreLink!, r),
-                      ],
-                    ],
-                  ),
+                  if (project.websiteLink != null) ...[
+                    _buildIconButton(FontAwesomeIcons.globe, project.websiteLink!, r),
+                    SizedBox(width: r.spacing(8)),
+                  ],
+                  if (project.githubLink != null)
+                    _buildIconButton(FontAwesomeIcons.github, project.githubLink!, r),
+                  if (project.playStoreLink != null) ...[
+                    SizedBox(width: r.spacing(8)),
+                    _buildIconButton(FontAwesomeIcons.googlePlay, project.playStoreLink!, r),
+                  ],
                 ],
-              ),
-              SizedBox(height: r.spacing(16)),
-
-              // Title
-              Text(
-                project.name,
-                style: TextStyle(
-                  color: AppTheme.lightText,
-                  fontSize: r.fontSize(18),
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: r.spacing(6)),
-
-              // Description
-              Text(
-                project.description,
-                style: TextStyle(
-                  color: AppTheme.subtleText,
-                  fontSize: r.fontSize(12),
-                  height: 1.4,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              SizedBox(height: r.spacing(14)),
-
-              // Highlights
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: project.highlights.take(4).map((highlight) => Padding(
-                      padding: EdgeInsets.only(bottom: r.spacing(6)),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.check_circle_rounded,
-                            size: r.fontSize(14),
-                            color: AppTheme.secondaryColor,
-                          ),
-                          SizedBox(width: r.spacing(8)),
-                          Expanded(
-                            child: Text(
-                              highlight,
-                              style: TextStyle(
-                                color: AppTheme.subtleText,
-                                fontSize: r.fontSize(11),
-                                height: 1.3,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    )).toList(),
-                  ),
-                ),
               ),
             ],
           ),
-        ),
+          SizedBox(height: r.spacing(16)),
+
+          // Title
+          Text(
+            project.name,
+            style: TextStyle(
+              color: AppTheme.lightText,
+              fontSize: r.fontSize(18),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(height: r.spacing(6)),
+
+          // Description
+          Text(
+            project.description,
+            style: TextStyle(
+              color: AppTheme.subtleText,
+              fontSize: r.fontSize(12),
+              height: 1.4,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          SizedBox(height: r.spacing(14)),
+
+          // Highlights
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: project.highlights.take(4).map((highlight) => Padding(
+                  padding: EdgeInsets.only(bottom: r.spacing(6)),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.check_circle_rounded,
+                        size: r.fontSize(14),
+                        color: AppTheme.secondaryColor,
+                      ),
+                      SizedBox(width: r.spacing(8)),
+                      Expanded(
+                        child: Text(
+                          highlight,
+                          style: TextStyle(
+                            color: AppTheme.subtleText,
+                            fontSize: r.fontSize(11),
+                            height: 1.3,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )).toList(),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

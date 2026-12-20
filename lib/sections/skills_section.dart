@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
 import '../core/theme.dart';
@@ -83,62 +82,56 @@ class SkillsSection extends StatelessWidget {
   }
 
   Widget _buildSkillCard(Skill skill, Responsive r) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(r.cardRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: Container(
-          padding: EdgeInsets.all(r.spacing(20)),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(r.cardRadius),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      padding: EdgeInsets.all(r.spacing(20)),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(r.cardRadius),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header with icon and title
+          Row(
             children: [
-              // Header with icon and title
-              Row(
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(r.spacing(10)),
-                    decoration: BoxDecoration(
-                      gradient: AppTheme.primaryGradient,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Icon(
-                      _getIconForSkill(skill.icon),
-                      color: Colors.white,
-                      size: r.fontSize(18),
-                    ),
-                  ),
-                  SizedBox(width: r.spacing(12)),
-                  Expanded(
-                    child: Text(
-                      skill.category,
-                      style: TextStyle(
-                        color: AppTheme.lightText,
-                        fontSize: r.fontSize(14),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
+              Container(
+                padding: EdgeInsets.all(r.spacing(10)),
+                decoration: BoxDecoration(
+                  gradient: AppTheme.primaryGradient,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  _getIconForSkill(skill.icon),
+                  color: Colors.white,
+                  size: r.fontSize(18),
+                ),
               ),
-              SizedBox(height: r.spacing(16)),
-              // Skill chips
+              SizedBox(width: r.spacing(12)),
               Expanded(
-                child: SingleChildScrollView(
-                  child: Wrap(
-                    spacing: r.spacing(6),
-                    runSpacing: r.spacing(6),
-                    children: skill.items.map((item) => _buildSkillChip(item, r)).toList(),
+                child: Text(
+                  skill.category,
+                  style: TextStyle(
+                    color: AppTheme.lightText,
+                    fontSize: r.fontSize(14),
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
             ],
           ),
-        ),
+          SizedBox(height: r.spacing(16)),
+          // Skill chips
+          Expanded(
+            child: SingleChildScrollView(
+              child: Wrap(
+                spacing: r.spacing(6),
+                runSpacing: r.spacing(6),
+                children: skill.items.map((item) => _buildSkillChip(item, r)).toList(),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
 import '../core/theme.dart';
@@ -160,21 +159,15 @@ class AboutSection extends StatelessWidget {
   }
 
   Widget _buildGlassCard(Responsive r, {required Widget child}) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(r.cardRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: Container(
-          width: double.infinity,
-          padding: EdgeInsets.all(r.spacing(24)),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(r.cardRadius),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-          ),
-          child: child,
-        ),
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(r.spacing(24)),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(r.cardRadius),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
+      child: child,
     );
   }
 

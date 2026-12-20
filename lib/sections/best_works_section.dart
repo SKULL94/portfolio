@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
 import '../core/theme.dart';
@@ -14,6 +13,26 @@ class BestWorksSection extends StatefulWidget {
 class _BestWorksSectionState extends State<BestWorksSection> {
   int _selectedWorkIndex = 0;
   int _currentScreenshotIndex = 0;
+  bool _precacheStarted = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_precacheStarted) return;
+    _precacheStarted = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _precacheScreenshots());
+  }
+
+  /// Decodes screenshots up front, one at a time, so switching works never
+  /// waits on an image or collapses the card while one loads.
+  Future<void> _precacheScreenshots() async {
+    for (final work in bestWorks) {
+      for (final path in work.screenshots) {
+        if (!mounted) return;
+        await precacheImage(AssetImage(path), context, onError: (_, _) {});
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +51,27 @@ class _BestWorksSectionState extends State<BestWorksSection> {
           SizedBox(height: r.spacing(40)),
           _buildWorkSelector(r),
           SizedBox(height: r.spacing(30)),
-          _buildWorkDetailCard(bestWorks[_selectedWorkIndex], r),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              // Only the incoming card sets the height; the old one fades out
+              // behind it.
+              layoutBuilder: (currentChild, previousChildren) => Stack(
+                children: [
+                  for (final child in previousChildren)
+                    Positioned(top: 0, left: 0, right: 0, child: child),
+                  ?currentChild,
+                ],
+              ),
+              child: RepaintBoundary(
+                key: ValueKey(_selectedWorkIndex),
+                child: _buildWorkDetailCard(bestWorks[_selectedWorkIndex], r),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -147,41 +186,38 @@ class _BestWorksSectionState extends State<BestWorksSection> {
   Widget _buildWorkDetailCard(BestWork work, Responsive r) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(r.cardRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(r.cardRadius),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-          ),
-          child: Column(
-            children: [
-              _buildCardHeader(work, r),
-              Padding(
-                padding: EdgeInsets.all(r.spacing(24)),
-                child: r.isMobile
-                    ? Column(
-                        children: [
-                          _buildScreenshotArea(work, r),
-                          SizedBox(height: r.spacing(24)),
-                          _buildInfoArea(work, r),
-                        ],
-                      )
-                    : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            flex: 4,
-                            child: _buildScreenshotArea(work, r),
-                          ),
-                          SizedBox(width: r.spacing(30)),
-                          Expanded(flex: 6, child: _buildInfoArea(work, r)),
-                        ],
-                      ),
-              ),
-            ],
-          ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.05),
+          borderRadius: BorderRadius.circular(r.cardRadius),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        ),
+        child: Column(
+          children: [
+            _buildCardHeader(work, r),
+            Padding(
+              padding: EdgeInsets.all(r.spacing(24)),
+              child: r.isMobile
+                  ? Column(
+                      children: [
+                        _buildScreenshotArea(work, r),
+                        SizedBox(height: r.spacing(24)),
+                        _buildInfoArea(work, r),
+                      ],
+                    )
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 4,
+                          child: _buildScreenshotArea(work, r),
+                        ),
+                        SizedBox(width: r.spacing(30)),
+                        Expanded(flex: 6, child: _buildInfoArea(work, r)),
+                      ],
+                    ),
+            ),
+          ],
         ),
       ),
     );

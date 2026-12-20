@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -50,12 +49,14 @@ class _HeroSectionState extends State<HeroSection>
       child: Stack(
         children: [
           // Background gradient orbs
-          Positioned.fill(child: _buildBackgroundOrbs(r)),
+          Positioned.fill(
+            child: RepaintBoundary(child: _buildBackgroundOrbs(r)),
+          ),
 
           // Main content
           SafeArea(
             bottom: false,
-            child: SingleChildScrollView(
+            child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: r.horizontalPadding,
                 vertical: r.spacing(20),
@@ -84,12 +85,14 @@ class _HeroSectionState extends State<HeroSection>
           Positioned(
             top: -100,
             right: -100,
-            child: AnimatedBuilder(
-              animation: _pulseAnimation,
-              builder: (context, child) {
-                return Container(
-                  width: r.value(mobile: 250.0, desktop: 400.0) * _pulseAnimation.value,
-                  height: r.value(mobile: 250.0, desktop: 400.0) * _pulseAnimation.value,
+            // Scaled as a cached layer so pulsing never triggers layout or repaint.
+            child: ScaleTransition(
+              scale: _pulseAnimation,
+              alignment: Alignment.topRight,
+              child: RepaintBoundary(
+                child: Container(
+                  width: r.value(mobile: 250.0, desktop: 400.0),
+                  height: r.value(mobile: 250.0, desktop: 400.0),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
@@ -99,8 +102,8 @@ class _HeroSectionState extends State<HeroSection>
                       ],
                     ),
                   ),
-                );
-              },
+                ),
+              ),
             ),
           ),
           // Bottom left cyan orb
@@ -224,7 +227,7 @@ class _HeroSectionState extends State<HeroSection>
                   fontSize: r.fontSize(20),
                   fontWeight: FontWeight.w500,
                 ),
-                child: AnimatedTextKit(
+                child: RepaintBoundary(child: AnimatedTextKit(
                   repeatForever: true,
                   animatedTexts: AppConstants.animatedTexts
                       .map((text) => TypewriterAnimatedText(
@@ -232,7 +235,7 @@ class _HeroSectionState extends State<HeroSection>
                             speed: const Duration(milliseconds: 80),
                           ))
                       .toList(),
-                ),
+                )),
               ),
             ),
             SizedBox(height: r.spacing(24)),
@@ -307,22 +310,16 @@ class _HeroSectionState extends State<HeroSection>
 
   // GLASS CARD WRAPPER
   Widget _buildGlassCard(Responsive r, {required Widget child, double? padding}) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(r.cardRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: Container(
-          padding: EdgeInsets.all(padding ?? r.spacing(24)),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(r.cardRadius),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.1),
-            ),
-          ),
-          child: child,
+    return Container(
+      padding: EdgeInsets.all(padding ?? r.spacing(24)),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(r.cardRadius),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.1),
         ),
       ),
+      child: child,
     );
   }
 
@@ -406,7 +403,7 @@ class _HeroSectionState extends State<HeroSection>
               fontSize: r.fontSize(18),
               fontWeight: FontWeight.w500,
             ),
-            child: AnimatedTextKit(
+            child: RepaintBoundary(child: AnimatedTextKit(
               repeatForever: true,
               animatedTexts: AppConstants.animatedTexts
                   .map((text) => TypewriterAnimatedText(
@@ -414,7 +411,7 @@ class _HeroSectionState extends State<HeroSection>
                         speed: const Duration(milliseconds: 80),
                       ))
                   .toList(),
-            ),
+            )),
           ),
         ),
         SizedBox(height: r.spacing(16)),
@@ -575,47 +572,41 @@ class _HeroSectionState extends State<HeroSection>
 
   // STAT CARD (4+, 10K+, etc.) - for mobile
   Widget _buildStatCard(String value, String label, Responsive r) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(r.cardRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: Container(
-          padding: EdgeInsets.all(r.spacing(12)),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(r.cardRadius),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-          ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ShaderMask(
-                  shaderCallback: (bounds) => AppTheme.primaryGradient.createShader(bounds),
-                  child: Text(
-                    value,
-                    style: TextStyle(
-                      fontSize: r.fontSize(22),
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
+    return Container(
+      padding: EdgeInsets.all(r.spacing(12)),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(r.cardRadius),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+      ),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ShaderMask(
+              shaderCallback: (bounds) => AppTheme.primaryGradient.createShader(bounds),
+              child: Text(
+                value,
+                style: TextStyle(
+                  fontSize: r.fontSize(22),
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
                 ),
-                SizedBox(height: r.spacing(2)),
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppTheme.subtleText,
-                    fontSize: r.fontSize(10),
-                    height: 1.2,
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
+            SizedBox(height: r.spacing(2)),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppTheme.subtleText,
+                fontSize: r.fontSize(10),
+                height: 1.2,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -722,7 +713,7 @@ class _HeroSectionState extends State<HeroSection>
             ),
           ),
           SizedBox(height: r.spacing(8)),
-          AnimatedBuilder(
+          RepaintBoundary(child: AnimatedBuilder(
             animation: _pulseController,
             builder: (context, child) {
               return Transform.translate(
@@ -743,7 +734,7 @@ class _HeroSectionState extends State<HeroSection>
                 size: r.fontSize(18),
               ),
             ),
-          ),
+          )),
         ],
       ),
     );

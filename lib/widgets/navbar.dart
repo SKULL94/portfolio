@@ -128,9 +128,7 @@ class NavBar extends StatelessWidget {
       isScrollControlled: true,
       builder: (context) => ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-          child: Container(
+        child: Container(
             padding: EdgeInsets.all(r.spacing(24)),
             decoration: BoxDecoration(
               color: AppTheme.cardBg.withValues(alpha: 0.95),
@@ -165,7 +163,6 @@ class NavBar extends StatelessWidget {
               ),
             ),
           ),
-        ),
       ),
     );
   }

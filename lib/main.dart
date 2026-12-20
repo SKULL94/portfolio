@@ -37,7 +37,7 @@ class PortfolioPage extends StatefulWidget {
 
 class _PortfolioPageState extends State<PortfolioPage> {
   final ScrollController _scrollController = ScrollController();
-  String _currentSection = 'home';
+  final ValueNotifier<String> _currentSection = ValueNotifier('home');
 
   final Map<String, GlobalKey> _sectionKeys = {
     'home': GlobalKey(),
@@ -59,6 +59,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
   void dispose() {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
+    _currentSection.dispose();
     super.dispose();
   }
 
@@ -79,11 +80,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
       }
     }
 
-    if (newSection != _currentSection) {
-      setState(() {
-        _currentSection = newSection;
-      });
-    }
+    // Only listeners rebuild, not the whole page.
+    _currentSection.value = newSection;
   }
 
   void _scrollToSection(String section) {
@@ -108,43 +106,49 @@ class _PortfolioPageState extends State<PortfolioPage> {
             child: Column(
               children: [
                 // Hero Section
-                Container(
+                RepaintBoundary(
                   key: _sectionKeys['home'],
-                  child: HeroSection(onScrollToSection: _scrollToSection),
+                  // Pause hero animations once it is scrolled away.
+                  child: ValueListenableBuilder<String>(
+                    valueListenable: _currentSection,
+                    builder: (context, section, child) =>
+                        TickerMode(enabled: section == 'home', child: child!),
+                    child: HeroSection(onScrollToSection: _scrollToSection),
+                  ),
                 ),
 
                 // About Section
-                Container(
+                RepaintBoundary(
                   key: _sectionKeys['about'],
                   child: const AboutSection(),
                 ),
 
                 // Skills Section
-                Container(
+                RepaintBoundary(
                   key: _sectionKeys['skills'],
                   child: const SkillsSection(),
                 ),
 
                 // Experience Section
-                Container(
+                RepaintBoundary(
                   key: _sectionKeys['experience'],
                   child: const ExperienceSection(),
                 ),
 
                 // Best Works Section
-                Container(
+                RepaintBoundary(
                   key: _sectionKeys['bestworks'],
                   child: const BestWorksSection(),
                 ),
 
                 // Projects Section
-                Container(
+                RepaintBoundary(
                   key: _sectionKeys['projects'],
                   child: const ProjectsSection(),
                 ),
 
                 // Contact Section
-                Container(
+                RepaintBoundary(
                   key: _sectionKeys['contact'],
                   child: const ContactSection(),
                 ),
@@ -160,9 +164,14 @@ class _PortfolioPageState extends State<PortfolioPage> {
             top: 0,
             left: 0,
             right: 0,
-            child: NavBar(
-              onNavTap: _scrollToSection,
-              currentSection: _currentSection,
+            child: RepaintBoundary(
+              child: ValueListenableBuilder<String>(
+                valueListenable: _currentSection,
+                builder: (context, section, _) => NavBar(
+                  onNavTap: _scrollToSection,
+                  currentSection: section,
+                ),
+              ),
             ),
           ),
         ],

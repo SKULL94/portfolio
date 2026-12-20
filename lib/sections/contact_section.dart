@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -144,51 +143,45 @@ class ContactSection extends StatelessWidget {
   }
 
   Widget _buildContactCard(IconData icon, String title, String value, VoidCallback? onTap, Responsive r) {
-    return ClipRRect(
+    return InkWell(
+      onTap: onTap,
       borderRadius: BorderRadius.circular(r.cardRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: InkWell(
-          onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(r.spacing(20)),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(r.cardRadius),
-          child: Container(
-            padding: EdgeInsets.all(r.spacing(20)),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(r.cardRadius),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        ),
+        child: Column(
+          children: [
+            Container(
+              padding: EdgeInsets.all(r.spacing(12)),
+              decoration: BoxDecoration(
+                gradient: AppTheme.primaryGradient,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: Colors.white, size: r.fontSize(20)),
             ),
-            child: Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(r.spacing(12)),
-                  decoration: BoxDecoration(
-                    gradient: AppTheme.primaryGradient,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(icon, color: Colors.white, size: r.fontSize(20)),
-                ),
-                SizedBox(height: r.spacing(14)),
-                Text(
-                  title,
-                  style: TextStyle(
-                    color: AppTheme.lightText,
-                    fontSize: r.fontSize(14),
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                SizedBox(height: r.spacing(4)),
-                Text(
-                  value,
-                  style: TextStyle(
-                    color: onTap != null ? AppTheme.secondaryColor : AppTheme.subtleText,
-                    fontSize: r.fontSize(11),
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
+            SizedBox(height: r.spacing(14)),
+            Text(
+              title,
+              style: TextStyle(
+                color: AppTheme.lightText,
+                fontSize: r.fontSize(14),
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
+            SizedBox(height: r.spacing(4)),
+            Text(
+              value,
+              style: TextStyle(
+                color: onTap != null ? AppTheme.secondaryColor : AppTheme.subtleText,
+                fontSize: r.fontSize(11),
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
         ),
       ),
     );
