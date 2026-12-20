@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../core/constants.dart';
 import '../core/theme.dart';
+import '../widgets/link_buttons.dart';
 
 class ExperienceSection extends StatelessWidget {
   const ExperienceSection({super.key});
@@ -100,10 +101,11 @@ class ExperienceSection extends StatelessWidget {
                   ),
                 ],
 
-                SizedBox(height: r.spacing(20)),
-
                 // Projects
-                ...exp.projects.map((project) => _buildProjectItem(project, r)),
+                if (exp.projects.isNotEmpty) ...[
+                  SizedBox(height: r.spacing(20)),
+                  ...exp.projects.map((project) => _buildProjectItem(project, r)),
+                ],
               ],
             ),
           ),
@@ -309,6 +311,16 @@ class ExperienceSection extends StatelessWidget {
               ],
             ),
           )),
+          if (project.playStoreLink != null ||
+              project.appStoreLink != null ||
+              project.websiteLink != null) ...[
+            SizedBox(height: r.spacing(6)),
+            LinkButtons(
+              website: project.websiteLink,
+              playStore: project.playStoreLink,
+              appStore: project.appStoreLink,
+            ),
+          ],
         ],
       ),
     );

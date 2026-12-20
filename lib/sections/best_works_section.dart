@@ -1,9 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../core/constants.dart';
 import '../core/theme.dart';
+import '../widgets/link_buttons.dart';
 
 class BestWorksSection extends StatefulWidget {
   const BestWorksSection({super.key});
@@ -668,27 +667,16 @@ class _BestWorksSectionState extends State<BestWorksSection> {
         ),
 
         // Links
-        if (work.githubLink != null || work.playStoreLink != null) ...[
+        if (work.githubLink != null ||
+            work.playStoreLink != null ||
+            work.appStoreLink != null ||
+            work.websiteLink != null) ...[
           SizedBox(height: r.spacing(28)),
-          Row(
-            children: [
-              if (work.githubLink != null)
-                _buildLinkButton(
-                  FontAwesomeIcons.github,
-                  'GitHub',
-                  work.githubLink!,
-                  r,
-                ),
-              if (work.githubLink != null && work.playStoreLink != null)
-                SizedBox(width: r.spacing(12)),
-              if (work.playStoreLink != null)
-                _buildLinkButton(
-                  FontAwesomeIcons.googlePlay,
-                  'Play Store',
-                  work.playStoreLink!,
-                  r,
-                ),
-            ],
+          LinkButtons(
+            website: work.websiteLink,
+            playStore: work.playStoreLink,
+            appStore: work.appStoreLink,
+            github: work.githubLink,
           ),
         ],
       ],
@@ -722,49 +710,5 @@ class _BestWorksSectionState extends State<BestWorksSection> {
         child,
       ],
     );
-  }
-
-  Widget _buildLinkButton(
-    FaIconData icon,
-    String label,
-    String url,
-    Responsive r,
-  ) {
-    return InkWell(
-      onTap: () => _launchUrl(url),
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: r.spacing(12),
-          vertical: r.spacing(8),
-        ),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.05),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FaIcon(icon, color: AppTheme.lightText, size: r.fontSize(14)),
-            SizedBox(width: r.spacing(8)),
-            Text(
-              label,
-              style: TextStyle(
-                color: AppTheme.lightText,
-                fontSize: r.fontSize(11),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _launchUrl(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
   }
 }

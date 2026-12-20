@@ -152,15 +152,15 @@ class _HeroSectionState extends State<HeroSection>
           children: [
             Expanded(child: _buildStatCard(AppConstants.yearsOfExperience, 'Years Exp', r)),
             SizedBox(width: r.spacing(12)),
-            Expanded(child: _buildStatCard('10K+', 'Downloads', r)),
+            Expanded(child: _buildStatCard('10K+', 'Users', r)),
           ],
         ),
         SizedBox(height: r.spacing(12)),
         Row(
           children: [
-            Expanded(child: _buildStatCard('2500+', 'Users', r)),
+            Expanded(child: _buildStatCard('2,500+', 'DAU', r)),
             SizedBox(width: r.spacing(12)),
-            Expanded(child: _buildStatCard('5+', 'Apps', r)),
+            Expanded(child: _buildStatCard('7', 'Apps Shipped', r)),
           ],
         ),
 
@@ -274,11 +274,11 @@ class _HeroSectionState extends State<HeroSection>
                 children: [
                   Expanded(child: _buildStatItem(AppConstants.yearsOfExperience, 'Years Exp', r)),
                   _buildStatDivider(r),
-                  Expanded(child: _buildStatItem('10K+', 'Downloads', r)),
+                  Expanded(child: _buildStatItem('10K+', 'Users', r)),
                   _buildStatDivider(r),
-                  Expanded(child: _buildStatItem('2500+', 'Users', r)),
+                  Expanded(child: _buildStatItem('2,500+', 'DAU', r)),
                   _buildStatDivider(r),
-                  Expanded(child: _buildStatItem('5+', 'Apps', r)),
+                  Expanded(child: _buildStatItem('7', 'Apps Shipped', r)),
                 ],
               ),
             ),
@@ -517,11 +517,11 @@ class _HeroSectionState extends State<HeroSection>
         children: [
           Expanded(child: _buildStatItem(AppConstants.yearsOfExperience, 'Years Exp', r)),
           _buildStatDivider(r),
-          Expanded(child: _buildStatItem('10K+', 'Downloads', r)),
+          Expanded(child: _buildStatItem('10K+', 'Users', r)),
           _buildStatDivider(r),
-          Expanded(child: _buildStatItem('2500+', 'Users', r)),
+          Expanded(child: _buildStatItem('2,500+', 'DAU', r)),
           _buildStatDivider(r),
-          Expanded(child: _buildStatItem('5+', 'Apps', r)),
+          Expanded(child: _buildStatItem('7', 'Apps Shipped', r)),
         ],
       ),
     );

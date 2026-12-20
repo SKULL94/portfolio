@@ -74,7 +74,7 @@ class SkillsSection extends StatelessWidget {
           crossAxisCount: r.gridCrossAxisCount,
           crossAxisSpacing: r.spacing(16),
           mainAxisSpacing: r.spacing(16),
-          mainAxisExtent: r.value(mobile: 160.0, tablet: 170.0, desktop: 180.0),
+          mainAxisExtent: r.value(mobile: 180.0, tablet: 190.0, desktop: 200.0),
         ),
         itemCount: skills.length,
         itemBuilder: (context, index) => _buildSkillCard(skills[index], r),

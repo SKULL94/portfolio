@@ -110,6 +110,10 @@ class ProjectsSection extends StatelessWidget {
                   ),
                   Row(
                     children: [
+                      if (project.websiteLink != null) ...[
+                        _buildIconButton(FontAwesomeIcons.globe, project.websiteLink!, r),
+                        SizedBox(width: r.spacing(8)),
+                      ],
                       if (project.githubLink != null)
                         _buildIconButton(FontAwesomeIcons.github, project.githubLink!, r),
                       if (project.playStoreLink != null) ...[
